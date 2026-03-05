@@ -1,0 +1,14 @@
+<h1 class="h1 my-4">Pokedex</h1>
+<div class="d-flex flex-wrap gap-1 text-center">
+  <% @trainers.each do |trainer| %>
+    <div class="trainercard text-decoration-none">
+      <%= cl_image_tag trainer.photo.key %>
+      <div class="card-body">
+        <%= link_to trainer_path(trainer), class: "text-decoration-none" do %>
+          <h5 class="card-title text-black"><%= trainer.name %></h5>
+          <p class="card-text text-body-emphasis"><%= trainer.age %></p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

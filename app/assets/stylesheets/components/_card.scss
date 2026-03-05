@@ -1,0 +1,16 @@
+.pokemoncard {
+  width: 17%;
+  margin: 12px;
+  padding: 24px 12px;
+  border: 2px groove #f4b123;
+  border-radius: 10px;
+  box-shadow: 10px 10px 32px #00000017;
+
+  &:hover {
+    box-shadow: 3px 3px 50px #ffffff16;
+  }
+}
+
+.trainercard {
+  width: 30%;
+}
