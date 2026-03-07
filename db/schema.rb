@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_05_183505) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_06_231439) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -46,11 +46,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_05_183505) do
     t.date "caught_on"
     t.datetime "created_at", null: false
     t.string "location"
-    t.bigint "pokemons_id", null: false
-    t.bigint "trainers_id", null: false
+    t.bigint "pokemon_id", null: false
+    t.bigint "trainer_id", null: false
     t.datetime "updated_at", null: false
-    t.index ["pokemons_id"], name: "index_pokeballs_on_pokemons_id"
-    t.index ["trainers_id"], name: "index_pokeballs_on_trainers_id"
+    t.index ["pokemon_id"], name: "index_pokeballs_on_pokemon_id"
+    t.index ["trainer_id"], name: "index_pokeballs_on_trainer_id"
   end
 
   create_table "pokemons", force: :cascade do |t|
@@ -69,6 +69,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_05_183505) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "pokeballs", "pokemons", column: "pokemons_id"
-  add_foreign_key "pokeballs", "trainers", column: "trainers_id"
+  add_foreign_key "pokeballs", "pokemons"
+  add_foreign_key "pokeballs", "trainers"
 end

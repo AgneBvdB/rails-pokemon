@@ -1,16 +1,41 @@
-.pokemoncard {
-  width: 17%;
-  margin: 12px;
+.pokecard {
   padding: 24px 12px;
-  border: 2px groove #f4b123;
+  border: 2px groove $yellow;
   border-radius: 10px;
-  box-shadow: 10px 10px 32px #00000017;
+  box-shadow: 10px 10px 32px $shadow-black;
+  background-color: $blue;
+}
+
+.pokemoncard {
+  width: 10rem;
+  margin: 12px;
+
 
   &:hover {
-    box-shadow: 3px 3px 50px #ffffff16;
+    box-shadow: 3px 3px 50px $shadow-white;
   }
+}
+
+.card-title {
+  font-size: 2rem;
+  color: $yellow
+}
+
+.card-text {
+  font-size: 1.5rem;
+  color: $light-gray;
 }
 
 .trainercard {
   width: 30%;
+  margin: 12px;
+  padding: 24px 12px;
+  border: 2px groove $yellow;
+  border-radius: 10px;
+  box-shadow: 10px 10px 32px $shadow-black;
+  background-color: $blue;
 }
+
+// .pokeballcard {
+
+// }

@@ -1,16 +1,30 @@
 <div class="container text-start py-4">
-  <%= link_to "< Pokedex", pokemons_path, class: "text-warning"%>
+  <%= link_to "< Pokedex", root_path, class: "text-warning"%>
 </div>
-<div class="col-6">
-  <h1 class="h4">
-    A wild Pokemon appears!
-  </h1>
-  <div class="border border-warning-subtle border-4 rounded-4 p-4">
-    <%= cl_image_tag @pokemon.photo.key,  class: "w-100"%>
-    <h2><%= @pokemon.name %></h2>
-    <p><%= @pokemon.element_type %></p>
+<div class="d-flex gap-3">
+  <div class="col-6">
+    <h1 class="h4">
+      A wild Pokemon appears!
+    </h1>
+    <div class="pokemoncard w-100 d-flex flex-column">
+      <%= cl_image_tag @pokemon.photo.key %>
+      <div class="card-body">
+        <%= link_to pokemon_path(@pokemon), class: "text-decoration-none" do %>
+          <h5 class="card-title text-black"><%= @pokemon.name %></h5>
+          <p class="card-text text-body-emphasis"><%= @pokemon.element_type %></p>
+        <% end %>
+      </div>
+    </div>
   </div>
-</div>
-<div class="col-6">
-
+  <div class="col-6 p-5">
+    <div class="border border-warning-subtle border-4 rounded-4 p-4">
+      <h3>Catch this Pokemon!</h3>
+      <%= simple_form_for [@pokemon, @pokeball] do |f| %>
+        <%= f.association :trainer, as: :select %>
+        <%= f.input :location %>
+        <%= f.input :caught_on, as: :date %>
+        <%= f.submit %>
+      <% end %>
+    </div>
+  </div>
 </div>

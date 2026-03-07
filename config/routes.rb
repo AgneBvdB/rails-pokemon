@@ -5,6 +5,9 @@ Rails.application.routes.draw do
 
   root to: "pokemons#index"
 
-  resources :pokemons
-  resources :trainers
+  resources :pokemons, only: [:show] do
+    resources :pokeballs, only: [:create, :destroy]
+  end
+  resources :trainers, only: [:index, :show]
+
 end
