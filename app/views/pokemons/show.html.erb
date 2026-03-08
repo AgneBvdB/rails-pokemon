@@ -6,7 +6,7 @@
     <h1 class="h4">
       A wild Pokemon appears!
     </h1>
-    <div class="pokemoncard w-100 d-flex flex-column">
+    <div class="pokemoncard pokecard w-100">
       <%= cl_image_tag @pokemon.photo.key %>
       <div class="card-body">
         <%= link_to pokemon_path(@pokemon), class: "text-decoration-none" do %>

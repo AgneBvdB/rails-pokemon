@@ -1,12 +1,11 @@
-<h1 class="h1 my-4">Pokedex</h1>
-<%= link_to "Meet the trainers", trainers_path %>
-<div class="d-flex flex-wrap gap-1 text-center">
+<h1 class="h_1 my-4">Pokedex</h1>
+<div class="d-flex flex-wrap gap-1 justify-content-evenly text-center">
   <% @pokemons.each do |pokemon| %>
-    <div class="pokemoncard pokecard">
+    <div class="pokemoncard card-hover pokecard">
       <%= cl_image_tag pokemon.photo.key %>
       <div class="card-body">
         <%= link_to pokemon_path(pokemon), class: "text-decoration-none" do %>
-          <h5 class="card-title text-black"><%= pokemon.name %></h5>
+          <h5 class="cards-title card-hover"><%= pokemon.name %></h5>
           <p class="card-text text-body-emphasis"><%= pokemon.element_type %></p>
         <% end %>
       </div>

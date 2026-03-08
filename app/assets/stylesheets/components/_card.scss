@@ -5,20 +5,25 @@
   box-shadow: 10px 10px 32px $shadow-black;
   background-color: $blue;
 }
+.card-hover:hover {
+  box-shadow: 3px 3px 20px $shadow-white;
+  color: $orange;
+  background-color: $dark-blue;
+}
+
+.hover:hover {
+  color: $orange;
+}
 
 .pokemoncard {
   width: 10rem;
   margin: 12px;
-
-
-  &:hover {
-    box-shadow: 3px 3px 50px $shadow-white;
-  }
 }
 
-.card-title {
+.cards-title {
   font-size: 2rem;
-  color: $yellow
+  color: $yellow;
+  text-decoration: none;
 }
 
 .card-text {
@@ -36,6 +41,6 @@
   background-color: $blue;
 }
 
-// .pokeballcard {
-
-// }
+.pokeballcard {
+  width: fit-content;
+}

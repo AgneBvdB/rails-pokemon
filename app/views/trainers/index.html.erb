@@ -1,13 +1,13 @@
-<h1 class="h1 my-4">Let's get training</h1>
+<h1 class="h_1 my-4">Let's get training</h1>
 <div class="d-flex flex-wrap justify-content-center gap-1 text-center">
   <% @trainers.each do |trainer| %>
-    <%= link_to trainer_path(trainer), class: "text-decoration-none trainercard" do %>
+    <%= link_to trainer_path(trainer), class: "text-decoration-none trainercard card-hover pokecard" do %>
       <div class="py-3">
         <div class="p-2">
           <%= cl_image_tag trainer.photo.key, class: "h-75"%>
         </div>
         <div class="card-body p-3">
-          <h5 class="card-title"><%= trainer.name %></h5>
+          <h5 class="cards-title"><%= trainer.name %></h5>
           <p class="card-text"><%= trainer.age %> years old</p>
         </div>
       </div>

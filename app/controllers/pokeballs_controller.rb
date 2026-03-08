@@ -10,6 +10,13 @@ class PokeballsController < ApplicationController
     end
   end
 
+  def destroy
+    @pokeball = Pokeball.find(params[:id])
+    @pokeball.destroy
+
+    redirect_to trainer_path(@pokeball.trainer), status: :see_other
+  end
+
   private
 
   def pokeball_params
